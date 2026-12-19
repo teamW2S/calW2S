@@ -1366,6 +1366,14 @@ pub async fn create_router(
             "/dashboard/bookings/{id}/reschedule/resend",
             post(host_resend_reschedule),
         )
+        // teamW2S: exact alias, same profile visibility checks.
+        .route("/0xgthuva", get(|state: State<Arc<AppState>>, headers: HeaderMap| async move {
+            user_profile(state, headers, Path(String::from("0xgthuva"))).await
+        }))
+        .route("/static/teamw2s/logo.png", get(|| async {
+            ([(axum::http::header::CONTENT_TYPE, "image/png"), (axum::http::header::CACHE_CONTROL, "public, max-age=3600")],
+             &include_bytes!("../../assets/teamw2s/teamw2s-logotype-navy-400w.png")[..])
+        }))
         .route("/u/{username}", get(user_profile))
         .route("/u/{username}/", get(redirect_user_profile_trailing_slash))
         .route("/u/{username}/{slug}", get(show_slots_for_user))
