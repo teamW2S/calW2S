@@ -569,13 +569,17 @@ async fn router_with_data_dir() -> (Router, TestDataDir) {
 }
 
 #[tokio::test]
-async fn favicon_defaults_to_the_crab() {
+async fn favicon_defaults_to_teamw2s() {
     let (app, _) = router_with_data_dir().await;
     for uri in ["/favicon", "/favicon.ico"] {
         let response = app.clone().oneshot(get(uri)).await.unwrap();
         assert_eq!(response.status().as_u16(), 200, "{uri}");
         assert_eq!(response.headers()["content-type"], "image/svg+xml", "{uri}");
-        assert!(body_string(response).await.contains("🦀"), "{uri}");
+        assert_eq!(
+            body_string(response).await,
+            include_str!("../../../assets/teamw2s/favicon.svg"),
+            "{uri}"
+        );
     }
 }
 
@@ -593,15 +597,18 @@ async fn uploaded_favicon_is_served_with_its_sniffed_type() {
 }
 
 /// A stored file that is not a recognised image (left over, or written by
-/// hand) must not be served as one: the crab is served instead.
+/// hand) must not be served as one: the trusted teamW2S favicon is served instead.
 #[tokio::test]
-async fn unrecognised_favicon_file_falls_back_to_the_crab() {
+async fn unrecognised_favicon_file_falls_back_to_teamw2s() {
     let (app, data_dir) = router_with_data_dir().await;
     std::fs::write(data_dir.join(FAVICON_FILE), b"<svg onload=alert(1)>").unwrap();
 
     let response = app.oneshot(get("/favicon")).await.unwrap();
     assert_eq!(response.headers()["content-type"], "image/svg+xml");
-    assert!(body_string(response).await.contains("🦀"));
+    assert_eq!(
+        body_string(response).await,
+        include_str!("../../../assets/teamw2s/favicon.svg")
+    );
 }
 
 #[tokio::test]
