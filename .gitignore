@@ -6,3 +6,26 @@
 .claude/
 docs/book/
 mutants.out/
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+client_secret*.json
+*.pem
+*.key
+
+# Production data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite*
+data/
+backups/
+
+# Private infrastructure documentation
+vps_context*.md
+*.mhtml
+IMPLEMENTATION.md
