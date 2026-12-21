@@ -1,28 +1,159 @@
+
 {% extends "base.html" %}
-{% block title %}{{ host_name }}, calrs{% endblock %}
-{% block head %}{% include "partials/landing_head.html" %}{% endblock %}
+
+{% block title %}Meet {{ host_name }} | calW2S{% endblock %}
+
+{% block head %}
+
+  {# =========================================
+     calW2S - Reusable profile metadata
+     ========================================= #}
+
+  {% set site_url = "https://cal.teamw2sbiz.com" %}
+  {% set site_name = "calW2S" %}
+  {% set company_name = "teamW2S" %}
+
+  {% set meta_title = "Meet " ~ host_name ~ " | " ~ site_name %}
+
+  {% set meta_description = "Schedule a meeting with " ~ host_name ~ " at " ~ company_name ~ ". Explore available meeting types and book a time that works for you." %}
+
+  {# Canonical profile URL #}
+
+  {% set profile_url = site_url ~ "/u/" ~ username %}
+
+  {% if username == "0xgthuva" %}
+    {% set profile_url = site_url ~ "/" ~ username %}
+  {% endif %}
+
+  {# Shared OG image for all team members #}
+
+  {% set og_image = site_url ~ "/static/teamw2s/og-teamw2s.png" %}
+
+  {# Primary metadata #}
+
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="author" content="{{ host_name }}">
+  <meta name="application-name" content="{{ site_name }}">
+
+  <link rel="canonical" href="{{ profile_url }}">
+
+  {# Open Graph metadata #}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name }}">
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ profile_url }}">
+
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:secure_url" content="{{ og_image }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="calW2S - Scheduling by teamW2S">
+
+  {# Twitter / X metadata #}
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="calW2S - Scheduling by teamW2S">
+
+  {# Original landing page styles #}
+
+  {% include "partials/landing_head.html" %}
+
+{% endblock %}
+
+
 {% block content %}
+
 <section class="lp-top">
+
   {% include "partials/public_logo.html" %}
+
   {%- set has_practical = hours or based_in or speaks %}
+
   <header class="lp-card{% if has_practical %} has-practical{% endif %}">
+
+    {# Host avatar #}
+
     <div class="lp-face" data-face="{{ host_name }}">
+
       {% if host_has_avatar %}
-        <img src="/avatar/{{ host_user_id }}" alt="" data-initials="{{ host_initials }}" onerror="this.parentElement.textContent=this.dataset.initials">
+
+        <img
+          src="/avatar/{{ host_user_id }}"
+          alt=""
+          data-initials="{{ host_initials }}"
+          onerror="this.parentElement.textContent=this.dataset.initials"
+        >
+
       {% else %}
+
         {{ host_initials }}
+
       {% endif %}
+
     </div>
+
+    {# Host name, designation and biography #}
+
     <div class="lp-id">
+
       <h1 class="lp-name">{{ host_name }}</h1>
-      {% if host_title %}<p class="lp-title">{{ host_title }}</p>{% endif %}
-      {% if host_bio %}<div class="lp-more lp-bio">{{ host_bio|safe }}</div>{% endif %}
+
+      {% if host_title %}
+        <p class="lp-title">{{ host_title }}</p>
+      {% endif %}
+
+      {% if host_bio %}
+        <div class="lp-more lp-bio">{{ host_bio|safe }}</div>
+      {% endif %}
+
     </div>
-    {% if has_practical %}{% include "partials/landing_about.html" %}{% endif %}
+
+    {# Availability, location and languages #}
+
+    {% if has_practical %}
+      {% include "partials/landing_about.html" %}
+    {% endif %}
+
   </header>
+
 </section>
 
-{% with href_kind = "u", href_owner = username, href_tail = "", empty_text = t("profile-no-event-type") %}{% include "partials/landing_list.html" %}{% endwith %}
+{# Individual host event types and booking links #}
+
+{% with href_kind = "u", href_owner = username, href_tail = "", empty_text = t("profile-no-event-type") %}
+
+  {% include "partials/landing_list.html" %}
+
+{% endwith %}
+
+{# Original landing page functionality #}
+
 {% include "partials/landing_script.html" %}
+
 {% endblock %}
-{% block footer %}<div class="lp-foot">{{ t("base-powered-by") }} <a href="https://cal.rs">calrs</a> <img src="/brand-logo" alt=""></div>{% endblock %}
+
+
+{% block footer %}
+
+<div class="lp-foot">
+
+  {{ t("base-powered-by") }}
+
+  <a
+    href="https://github.com/teamW2S/calW2S"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="calW2S - Open-source scheduling by teamW2S"
+  >calW2S</a>
+
+  <img src="/brand-logo" alt="">
+
+</div>
+
+{% endblock %}

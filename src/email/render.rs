@@ -93,7 +93,7 @@ pub(super) fn render_html_email_full(
     let lang = h(crate::i18n::html_lang(lang));
     let mut detail_rows = String::new();
     for (i, row) in rows.iter().enumerate() {
-        let bg = if i % 2 == 0 { "#f8f9fa" } else { "#ffffff" };
+        let bg = if i % 2 == 0 { "#FBFAF7" } else { "#ffffff" };
         // A long label (a host's booking question, up to 1000 characters for
         // a consent) cannot sit in the one-line label column: it goes above
         // its value, across the table (#210).
@@ -101,8 +101,8 @@ pub(super) fn render_html_email_full(
             detail_rows.push_str(&format!(
                 "<tr>\
                    <td colspan=\"2\" style=\"padding:8px 12px;background:{bg};\">\
-                     <div style=\"color:#6b7280;font-size:13px;\">{}</div>\
-                     <div style=\"color:#111827;font-size:14px;margin-top:2px;\">{}</div>\
+                     <div style=\"color:#6B6D78;font-size:13px;\">{}</div>\
+                     <div style=\"color:#0E0F1A;font-size:14px;margin-top:2px;\">{}</div>\
                    </td>\
                  </tr>",
                 h(&row.label),
@@ -112,8 +112,8 @@ pub(super) fn render_html_email_full(
         }
         detail_rows.push_str(&format!(
             "<tr>\
-               <td style=\"padding:8px 12px;color:#6b7280;font-size:13px;white-space:nowrap;vertical-align:top;\">{}</td>\
-               <td style=\"padding:8px 12px;color:#111827;font-size:14px;background:{bg};\">{}</td>\
+               <td style=\"padding:8px 12px;color:#6B6D78;font-size:13px;white-space:nowrap;vertical-align:top;\">{}</td>\
+               <td style=\"padding:8px 12px;color:#0E0F1A;font-size:14px;background:{bg};\">{}</td>\
              </tr>",
             h(&row.label),
             // Escaped first, so the only markup a value brings is the line
@@ -140,7 +140,7 @@ pub(super) fn render_html_email_full(
     let footer_html = footer_note
         .map(|n| {
             format!(
-                "<p style=\"margin:16px 0 0;font-size:13px;color:#6b7280;\">{}</p>",
+                "<p style=\"margin:16px 0 0;font-size:13px;color:#6B6D78;\">{}</p>",
                 h(n)
             )
         })
@@ -150,18 +150,23 @@ pub(super) fn render_html_email_full(
         r##"<!DOCTYPE html>
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#f4f4f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;">
+<body style="margin:0;padding:0;background:#F4F2EC;font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F2EC;">
 <tr><td align="center" style="padding:32px 16px;">
-  <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;border:1px solid #e5e7eb;max-width:520px;width:100%;">
+  <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;border:1px solid #E8E5DD;max-width:520px;width:100%;">
     <!-- Accent bar -->
     <tr><td style="height:4px;background:{accent};border-radius:8px 8px 0 0;"></td></tr>
+    <tr><td style="padding:24px 28px 0;background:#ffffff;">
+      <img src="https://cal.teamw2sbiz.com/static/teamw2s/logo.png" width="144" alt="teamW2S" style="display:block;width:144px;max-width:100%;height:auto;border:0;">
+      <p style="margin:14px 0 0;font-size:12px;color:#6B6D78;">calW2S</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" width="28" style="margin-top:12px;"><tr><td height="3" bgcolor="#F0AC0E" style="font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    </td></tr>
     <!-- Content -->
     <tr><td style="padding:32px 28px;">
-      <p style="margin:0 0 4px;font-size:15px;color:#374151;">{greeting}</p>
-      <p style="margin:0 0 20px;font-size:15px;color:#111827;font-weight:500;">{message}</p>
+      <p style="margin:0 0 4px;font-size:15px;color:#4A4C5A;">{greeting}</p>
+      <p style="margin:0 0 20px;font-size:19px;line-height:1.4;color:#0E0F1A;font-weight:500;">{message}</p>
       <!-- Details table -->
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E8E5DD;border-radius:6px;overflow:hidden;">
         {detail_rows}
       </table>
       {actions_html}
@@ -169,9 +174,9 @@ pub(super) fn render_html_email_full(
       {guest_footer_html}
     </td></tr>
     <!-- Footer -->
-    <tr><td style="padding:16px 28px;border-top:1px solid #f0f0f3;text-align:center;">
-      <span style="font-size:12px;color:#9ca3af;">{sent_by} </span>
-      <a href="https://cal.rs" style="font-size:12px;color:#6b7280;font-weight:600;text-decoration:none;">calrs</a>
+    <tr><td style="padding:16px 28px;border-top:1px solid #E8E5DD;text-align:center;">
+      <span style="font-size:12px;color:#6B6D78;">{sent_by} </span>
+      <a href="https://cal.teamw2sbiz.com" style="font-size:12px;color:#6B6D78;font-weight:600;text-decoration:none;">calW2S · teamW2S</a>
     </td></tr>
   </table>
 </td></tr>

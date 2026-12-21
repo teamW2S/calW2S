@@ -796,7 +796,7 @@ pub(super) fn avatar_upload_error(query: &std::collections::HashMap<String, Stri
 
 /// The built-in favicon, served when no custom one is uploaded. It is the crab
 /// `base.html` used to inline as a data URI.
-const DEFAULT_FAVICON_SVG: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦀</text></svg>";
+const DEFAULT_FAVICON_SVG: &str = include_str!("../../assets/teamw2s/favicon.svg");
 
 pub(super) async fn serve_favicon(State(state): State<Arc<AppState>>) -> impl IntoResponse {
     let custom = tokio::fs::read(state.data_dir.join(FAVICON_FILE))
@@ -835,7 +835,7 @@ pub(super) async fn serve_accent_css(State(state): State<Arc<AppState>>) -> impl
 }
 
 pub(super) async fn serve_brand_logo() -> impl IntoResponse {
-    static BRAND_LOGO: &[u8] = include_bytes!("../../assets/calrs.png");
+    static BRAND_LOGO: &[u8] = include_bytes!("../../assets/teamw2s/teamw2s-mark-navy-128w.png");
     axum::response::Response::builder()
         .status(200)
         .header("Content-Type", "image/png")

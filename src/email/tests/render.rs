@@ -401,7 +401,7 @@ fn html_email_contains_structure() {
     assert!(html.contains("Intro Call"));
     assert!(html.contains("2026-03-10"));
     assert!(html.contains("Calendar invite attached."));
-    assert!(html.contains("calrs")); // footer branding
+    assert!(html.contains("calW2S")); // footer branding
 }
 
 #[test]
@@ -904,11 +904,11 @@ fn html_email_multiple_rows_alternate_bg() {
         ],
         None,
     );
-    // Even rows (0, 2) get #f8f9fa background, odd rows (1) get #ffffff
+    // Even rows (0, 2) get #FBFAF7 background, odd rows (1) get #ffffff
     assert!(html.contains("val1"));
     assert!(html.contains("val2"));
     assert!(html.contains("val3"));
-    assert!(html.contains("#f8f9fa"));
+    assert!(html.contains("#FBFAF7"));
 }
 
 #[test]
@@ -1835,7 +1835,7 @@ fn html_email_with_rows_and_actions_and_footer() {
     assert!(html.contains("https://cal.rs/reschedule/abc"));
     assert!(html.contains("https://cal.rs/cancel/def"));
     assert!(html.contains("#16a34a")); // accent
-    assert!(html.contains("calrs")); // footer branding
+    assert!(html.contains("calW2S")); // footer branding
 }
 
 // --- build_multipart_body tests ---
@@ -1944,10 +1944,10 @@ fn html_email_has_viewport_meta() {
 }
 
 #[test]
-fn html_email_has_calrs_footer_link() {
+fn html_email_has_calw2s_footer_link() {
     let html = render_html_email("Hi,", "Test", "#000", &[], None);
-    assert!(html.contains("https://cal.rs"));
-    assert!(html.contains("calrs"));
+    assert!(html.contains(r#"href="https://cal.teamw2sbiz.com""#));
+    assert!(html.contains("calW2S"));
 }
 
 // #261: the host's calendar copy carries the guest phone and notes, so a host
