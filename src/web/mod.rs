@@ -1374,6 +1374,21 @@ pub async fn create_router(
             ([(axum::http::header::CONTENT_TYPE, "image/png"), (axum::http::header::CACHE_CONTROL, "public, max-age=3600")],
              &include_bytes!("../../assets/teamw2s/teamw2s-logotype-navy-400w.png")[..])
         }))
+        .route(
+            "/static/teamw2s/og-teamw2s.png",
+            get(|| async {
+                (
+                    [
+                        (axum::http::header::CONTENT_TYPE, "image/png"),
+                        (
+                            axum::http::header::CACHE_CONTROL,
+                            "public, max-age=3600",
+                        ),
+                    ],
+                    &include_bytes!("../../assets/teamw2s/og-teamw2s.png")[..],
+                )
+            }),
+        )
         .route("/u/{username}", get(user_profile))
         .route("/u/{username}/", get(redirect_user_profile_trailing_slash))
         .route("/u/{username}/{slug}", get(show_slots_for_user))
